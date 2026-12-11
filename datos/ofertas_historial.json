@@ -25,5 +25,59 @@
     "link_google": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTA1LTAzagcIARIDTVZEcgcIARIDTVVDGh4SCjIwMjctMDUtMTJqBwgBEgNNVUNyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ",
     "link_skyscanner": "https://www.skyscanner.com.uy/transporte/vuelos/mvd/muc/270503/270512/?adultsv2=1&cabinclass=economy&rtn=1",
     "detectada": "2026-12-11"
+  },
+  {
+    "clave": "ATH",
+    "codigo": "ATH",
+    "ciudad": "Atenas",
+    "pais": "Grecia",
+    "origen": "MVD",
+    "desde_buenos_aires": false,
+    "costo_cruce": null,
+    "total_desde_mvd": null,
+    "precio": 1370,
+    "habitual": 1958.77,
+    "fuente": "google_historial",
+    "rango_tipico": [
+      1600,
+      2150
+    ],
+    "promedio": 1958.77,
+    "descuento_pct": 30.1,
+    "ida": "2027-02-01",
+    "vuelta": "2027-02-07",
+    "escalas": 2,
+    "aerolinea": "Gol y KLM",
+    "link": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI3LTAyLTAxagcIARIDTVZEGhUSCjIwMjctMDItMDdyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBDSoLCAMSBy9tLzBuMno",
+    "link_google": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI3LTAyLTAxagcIARIDTVZEGhUSCjIwMjctMDItMDdyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBDSoLCAMSBy9tLzBuMno",
+    "link_skyscanner": "https://www.skyscanner.com.uy/transporte/vuelos/mvd/ath/270201/270207/?adultsv2=1&cabinclass=economy&rtn=1",
+    "detectada": "2026-12-11"
+  },
+  {
+    "clave": "CPH",
+    "codigo": "CPH",
+    "ciudad": "Copenhague",
+    "pais": "Dinamarca",
+    "origen": "MVD",
+    "desde_buenos_aires": false,
+    "costo_cruce": null,
+    "total_desde_mvd": null,
+    "precio": 1481,
+    "habitual": 1825.0,
+    "fuente": "google",
+    "rango_tipico": [
+      1500,
+      2150
+    ],
+    "promedio": null,
+    "descuento_pct": 18.8,
+    "ida": "2026-12-25",
+    "vuelta": "2027-01-01",
+    "escalas": 2,
+    "aerolinea": "Gol y KLM",
+    "link": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI2LTEyLTI1agcIARIDTVZEGhUSCjIwMjctMDEtMDFyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzAxbGZ5",
+    "link_google": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTI1agcIARIDTVZEcgcIARIDQ1BIGh4SCjIwMjctMDEtMDFqBwgBEgNDUEhyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ",
+    "link_skyscanner": "https://www.skyscanner.com.uy/transporte/vuelos/mvd/cph/261225/270101/?adultsv2=1&cabinclass=economy&rtn=1",
+    "detectada": "2026-12-11"
   }
 ]

@@ -7502,5 +7502,85 @@
     "n_puntos": 30,
     "desde": "2026-11-11",
     "hasta": "2026-12-10"
+  },
+  "OPO": {
+    "fecha": "2026-12-11",
+    "fecha_consulta": "2026-12-11",
+    "ida": "2026-12-24",
+    "vuelta": "2026-12-30",
+    "rango": [
+      1200,
+      1750
+    ],
+    "habitual": 1475.0,
+    "precio_hoy": 1406,
+    "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTI0agcIARIDTVZEcgcIARIDT1BPGh4SCjIwMjYtMTItMzBqBwgBEgNPUE9yBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ"
+  },
+  "CPH": {
+    "fecha": "2026-12-11",
+    "fecha_consulta": "2026-12-11",
+    "ida": "2026-12-25",
+    "vuelta": "2027-01-01",
+    "rango": [
+      1500,
+      2150
+    ],
+    "habitual": 1825.0,
+    "precio_hoy": 1481,
+    "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTI1agcIARIDTVZEcgcIARIDQ1BIGh4SCjIwMjctMDEtMDFqBwgBEgNDUEhyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ"
+  },
+  "JNB": {
+    "fecha": "2026-12-11",
+    "fecha_consulta": "2026-12-11",
+    "ida": "2026-12-21",
+    "vuelta": "2026-12-27",
+    "rango": [
+      1450,
+      2300
+    ],
+    "habitual": 1470.12,
+    "precio_hoy": 1461,
+    "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTIxagcIARIDTVZEcgcIARIDSk5CGh4SCjIwMjYtMTItMjdqBwgBEgNKTkJyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ",
+    "fuente": "google_historial",
+    "price_history": [
+      [
+        1796353200,
+        1498
+      ],
+      [
+        1796439600,
+        1504
+      ],
+      [
+        1796526000,
+        1493
+      ],
+      [
+        1796612400,
+        1448
+      ],
+      [
+        1796698800,
+        1440
+      ],
+      [
+        1796785200,
+        1458
+      ],
+      [
+        1796871600,
+        1459
+      ],
+      [
+        1796958000,
+        1461
+      ]
+    ],
+    "promedio": 1470.12,
+    "minimo": 1440,
+    "maximo": 1504,
+    "n_puntos": 8,
+    "desde": "2026-12-04",
+    "hasta": "2026-12-11"
   }
 }
