@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Búsqueda hacia atrás: para los destinos europeos de europa.json consulta
+"""Búsqueda hacia atrás: para los destinos europeos (o todos, con --todos) consulta
 Google Flights y guarda el historial de precios (~60 días) y su promedio en
 datos/referencias_google.json (válido 30 días)."""
 import argparse
@@ -15,6 +15,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--max", type=int, default=45, help="máximo de consultas (por defecto 45)")
     ap.add_argument("--datos", default=os.path.join(CARPETA, "datos"))
+    ap.add_argument("--todos", action="store_true",
+                    help="todos los destinos (Europa primero), no solo Europa")
     ap.add_argument("--origen-json", default=os.path.join(CARPETA, "europa.json"))
     args = ap.parse_args()
 
@@ -25,30 +27,41 @@ def main():
     cache = cargar_json(ruta_cache, {})
 
     api = Api(leer_clave())
-    origen = cargar_json(args.origen_json, None)
-    if origen is None:
-        # sin europa.json (p. ej. en GitHub): una consulta de exploración a Europa,
-        # contada dentro del máximo
-        b = next((b for b in cfg["busquedas"] if b.get("arrival_area_id")), None)
-        params = {"engine": "google_travel_explore", "departure_id": cfg["origen"],
-                  "currency": cfg["moneda"], "hl": cfg["idioma"]}
-        if b:
-            params["arrival_area_id"] = b["arrival_area_id"]
-        origen = api.buscar(params)
-        if origen.get("error"):
-            print(f"Aviso: la exploración devolvió error: {origen['error']}")
+    resultados = []  # (es_europa, respuesta)
+    origen = None if args.todos else cargar_json(args.origen_json, None)
+    if origen is not None:
+        resultados.append((True, origen))
+    else:
+        # sin europa.json (p. ej. en GitHub) o con --todos: una consulta de
+        # exploración por búsqueda, contadas dentro del máximo
+        busquedas = cfg["busquedas"] if args.todos else \
+            [b for b in cfg["busquedas"] if b.get("arrival_area_id")][:1]
+        for b in busquedas:
+            params = {"engine": "google_travel_explore", "departure_id": cfg["origen"],
+                      "currency": cfg["moneda"], "hl": cfg["idioma"]}
+            if b.get("arrival_area_id"):
+                params["arrival_area_id"] = b["arrival_area_id"]
+            r = api.buscar(params)
+            if r.get("error"):
+                print(f"Aviso: la exploración '{b.get('nombre')}' devolvió error: {r['error']}")
+            resultados.append((bool(b.get("arrival_area_id")), r))
 
     destinos = {}
-    for d in origen.get("destinations", []):
-        codigo = (d.get("destination_airport") or {}).get("code")
-        if d.get("flight_price") is None or not codigo:
-            continue
-        if codigo not in destinos or d["flight_price"] < destinos[codigo]["precio"]:
-            destinos[codigo] = {"codigo": codigo, "ciudad": d.get("name", ""),
-                                "pais": d.get("country", ""), "precio": d["flight_price"],
-                                "ida": d.get("start_date"), "vuelta": d.get("end_date")}
+    for es_europa, r in resultados:
+        for d in r.get("destinations", []):
+            codigo = (d.get("destination_airport") or {}).get("code")
+            if d.get("flight_price") is None or not codigo:
+                continue
+            previo = destinos.get(codigo)
+            if previo is None or d["flight_price"] < previo["precio"]:
+                destinos[codigo] = {"codigo": codigo, "ciudad": d.get("name", ""),
+                                    "pais": d.get("country", ""), "precio": d["flight_price"],
+                                    "ida": d.get("start_date"), "vuelta": d.get("end_date"),
+                                    "europa": es_europa or bool(previo and previo["europa"])}
+            elif es_europa:
+                previo["europa"] = True
     pendientes = []
-    for d in sorted(destinos.values(), key=lambda d: d["precio"]):
+    for d in sorted(destinos.values(), key=lambda d: (not d["europa"], d["precio"])):
         ent = cache.get(d["codigo"])
         try:
             vigente = bool(ent and ent.get("promedio")) and \
@@ -57,7 +70,7 @@ def main():
             vigente = False
         if not vigente:
             pendientes.append(d)
-    print(f"Destinos europeos con precio: {len(destinos)}; a consultar: {len(pendientes)}")
+    print(f"Destinos con precio: {len(destinos)} (Europa: {sum(d['europa'] for d in destinos.values())}); a consultar: {len(pendientes)}")
 
     errores = 0
     for i, d in enumerate(pendientes):
@@ -81,7 +94,7 @@ def main():
         estado = (f"promedio {res['promedio']:.0f} ({res['n_puntos']} días)" if res and res.get("promedio")
                   else f"sin historial ({err or 'solo rango típico'})")
         print(f"  [{api.llamadas}] {d['codigo']} {d['ciudad']}: hoy {d['precio']}, {estado}", flush=True)
-        if i == 0 and not (res and res.get("price_history")):
+        if i == 0 and api.llamadas <= 3 and not (res and res.get("price_history")):
             print("La primera consulta no trajo price_history; me detengo.")
             sys.exit(2)
     print(f"Consultas usadas: {api.llamadas} (errores: {errores})")
