@@ -1,0 +1,29 @@
+[
+  {
+    "clave": "MUC",
+    "codigo": "MUC",
+    "ciudad": "Múnich",
+    "pais": "Alemania",
+    "origen": "MVD",
+    "desde_buenos_aires": false,
+    "costo_cruce": null,
+    "total_desde_mvd": null,
+    "precio": 1237,
+    "habitual": 1925.0,
+    "fuente": "google",
+    "rango_tipico": [
+      1650,
+      2200
+    ],
+    "promedio": null,
+    "descuento_pct": 35.7,
+    "ida": "2027-05-03",
+    "vuelta": "2027-05-12",
+    "escalas": 1,
+    "aerolinea": "Air Europa",
+    "link": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI3LTA1LTAzagcIARIDTVZEGhUSCjIwMjctMDUtMTJyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBECoOCAMSCi9tLzAyaDZfNnA",
+    "link_google": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTA1LTAzagcIARIDTVZEcgcIARIDTVVDGh4SCjIwMjctMDUtMTJqBwgBEgNNVUNyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ",
+    "link_skyscanner": "https://www.skyscanner.com.uy/transporte/vuelos/mvd/muc/270503/270512/?adultsv2=1&cabinclass=economy&rtn=1",
+    "detectada": "2026-12-11"
+  }
+]
