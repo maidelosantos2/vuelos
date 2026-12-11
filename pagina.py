@@ -114,7 +114,11 @@ def precios_hoy(ruta_hist, cache, origen):
                     "aer": r["aerolinea"], "eu": r["pais"] in EUROPA,
                     "gf": google_url(clave, r["ida"], r["vuelta"], r["link"], cache),
                     "sk": skyscanner_url(cod, r["ida"], r["vuelta"], org)})
-    out.sort(key=lambda x: x["precio"])
+    # si hubo varias corridas el mismo día, quedarse con la última fila de cada ruta
+    unicos = {}
+    for x in out:
+        unicos[x["k"]] = x
+    out = sorted(unicos.values(), key=lambda x: x["precio"])
     return out
 
 
