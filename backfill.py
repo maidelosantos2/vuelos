@@ -17,6 +17,8 @@ def main():
     ap.add_argument("--datos", default=os.path.join(CARPETA, "datos"))
     ap.add_argument("--todos", action="store_true",
                     help="todos los destinos (Europa primero), no solo Europa")
+    ap.add_argument("--solo", default="",
+                    help="consultar solo estas rutas (claves separadas por coma, p. ej. LIS,EZE-MAD)")
     ap.add_argument("--origen-json", default=os.path.join(CARPETA, "europa.json"))
     args = ap.parse_args()
 
@@ -70,7 +72,8 @@ def main():
                 (hoy - date.fromisoformat(ent["fecha"])).days < DIAS_CACHE_HISTORIAL
         except (KeyError, ValueError):
             vigente = False
-        if not vigente:
+        solo = {x.strip() for x in args.solo.split(",") if x.strip()}
+        if not vigente and (not solo or d["clave"] in solo):
             pendientes.append(d)
     print(f"Destinos con precio: {len(destinos)} (Europa: {sum(d['europa'] for d in destinos.values())}); a consultar: {len(pendientes)}")
 

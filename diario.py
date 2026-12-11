@@ -18,8 +18,8 @@ def main():
     if correr("buscador.py", *extra) != 0:
         sys.exit("buscador.py falló; no se genera la página ni se envía aviso.")
     rc = correr("pagina.py")
-    if "--sin-api" in extra:
-        print("\n(--sin-api: no se envía aviso)")
+    if "--sin-api" in extra or os.environ.get("AVISAR", "true").lower() == "false":
+        print("\n(no se envía aviso en esta corrida)")
         sys.exit(rc)
     rc = correr("aviso.py") or rc
     sys.exit(rc)
