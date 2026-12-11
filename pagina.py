@@ -67,15 +67,22 @@ def tarjeta(o, moneda, cache, origen, anterior=False):
     else:
         ref = f"Habitual {o['habitual']:.0f} {moneda}"
     nueva = '<span class="badge">Nueva</span>' if o.get("nueva") and not anterior else ""
+    ba = bool(o.get("desde_buenos_aires")) or "-" in str(o.get("clave", ""))
+    origen = o.get("origen") or origen
+    chip = '<div class="chip-ba">Sale desde Buenos Aires</div>' if ba else ""
+    cruce = (f'<div class="cruce">+ cruce Montevideo–Buenos Aires ≈ {o["costo_cruce"]} {moneda} '
+             f'→ <b>≈ {o["total_desde_mvd"]} {moneda} en total</b></div>'
+             if ba and o.get("total_desde_mvd") else "")
+    clave = o.get("clave", o["codigo"])
     extra = f'<div class="muted">Detectada el {fecha_corta(o.get("detectada"))}</div>' if anterior else ""
-    gf = o.get("link_google") or google_url(o["codigo"], o["ida"], o["vuelta"], o.get("link"), cache)
+    gf = o.get("link_google") or google_url(clave, o["ida"], o["vuelta"], o.get("link"), cache)
     sk = o.get("link_skyscanner") or skyscanner_url(o["codigo"], o["ida"], o["vuelta"], origen)
     boton = f'<div class="btns">{botones(gf, sk)}</div>'
-    return f'''<article class="card{' old' if anterior else ''}">
-  <div class="top"><div><h3>{esc(o["ciudad"])} {nueva}</h3><div class="muted">{esc(o["pais"])} · {esc(o["codigo"])}</div></div>
+    return f'''<article class="card{' old' if anterior else ''}{' ba' if ba else ''}">
+  {chip}<div class="top"><div><h3>{esc(o["ciudad"])} {nueva}</h3><div class="muted">{esc(o["pais"])} · {esc(o["codigo"])}</div></div>
   <div class="off">-{o["descuento_pct"]:.0f}%</div></div>
   <div class="price">{o["precio"]} <small>{moneda}</small></div>
-  <div class="muted">{esc(ref)} · ida y vuelta</div>
+  <div class="muted">{esc(ref)} · ida y vuelta</div>{cruce}
   <ul><li>{fecha_corta(o["ida"])} → {fecha_corta(o["vuelta"])}</li>
   <li>{escalas_txt(o["escalas"])} · {esc(o["aerolinea"])}</li></ul>
   {extra}{boton}
@@ -98,19 +105,22 @@ def precios_hoy(ruta_hist, cache, origen):
             precio = float(r["precio"])
         except ValueError:
             continue
-        out.append({"c": r["ciudad"], "p": r["pais"], "cod": r["codigo"],
+        clave = r["codigo"]
+        ba = "-" in clave
+        org, cod = (clave.split("-", 1) if ba else (origen, clave))
+        out.append({"c": r["ciudad"], "p": r["pais"], "cod": cod, "k": clave, "ba": ba,
                     "precio": int(precio) if precio.is_integer() else precio,
                     "ida": r["ida"], "vuelta": r["vuelta"], "esc": escalas_txt(r["escalas"]),
                     "aer": r["aerolinea"], "eu": r["pais"] in EUROPA,
-                    "gf": google_url(r["codigo"], r["ida"], r["vuelta"], r["link"], cache),
-                    "sk": skyscanner_url(r["codigo"], r["ida"], r["vuelta"], origen)})
+                    "gf": google_url(clave, r["ida"], r["vuelta"], r["link"], cache),
+                    "sk": skyscanner_url(cod, r["ida"], r["vuelta"], org)})
     out.sort(key=lambda x: x["precio"])
     return out
 
 
 CSS = """
-:root{--bg:#f6f7f9;--card:#fff;--txt:#1c2230;--muted:#667085;--acc:#0b63ce;--ok:#0a7d4f;--line:#e4e7ec}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c24;--txt:#e7eaf0;--muted:#98a2b3;--acc:#5aa2ff;--ok:#3ccf8e;--line:#2a303b}}
+:root{--bg:#f6f7f9;--card:#fff;--txt:#1c2230;--muted:#667085;--acc:#0b63ce;--ok:#0a7d4f;--line:#e4e7ec;--ba:#e8590c;--ba-bg:#fff4e6}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#181c24;--txt:#e7eaf0;--muted:#98a2b3;--acc:#5aa2ff;--ok:#3ccf8e;--line:#2a303b;--ba:#ff922b;--ba-bg:#2b1d10}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--txt)}
 .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
 header h1{margin:0;font-size:1.6rem}header p{margin:4px 0 0;color:var(--muted)}
@@ -136,15 +146,21 @@ h2{margin:32px 0 12px;font-size:1.2rem}
 table{width:100%;border-collapse:collapse;font-size:.95rem}th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
 th{cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}th.s::after{content:" ▲"}th.s.d::after{content:" ▼"}
 td.n{text-align:right;font-variant-numeric:tabular-nums}a{color:var(--acc)}
+.card.ba{background:var(--ba-bg);border:2px solid var(--ba)}
+.chip-ba{align-self:flex-start;background:var(--ba);color:#fff;font-weight:700;font-size:.75rem;border-radius:6px;padding:3px 8px;text-transform:uppercase;letter-spacing:.03em}
+.cruce{color:var(--ba);font-size:.9rem}
+tr.ba td{background:var(--ba-bg)}tr.ba td:first-child{border-left:4px solid var(--ba)}
+.tag-ba{background:var(--ba);color:#fff;font-size:.7rem;border-radius:4px;padding:1px 5px;margin-left:6px;font-weight:700}
+.seg button.on[data-r="ba"]{background:var(--ba);border-color:var(--ba)}
 footer{margin-top:32px;color:var(--muted);font-size:.85rem}
 """
 
 JS = r"""
 const D=JSON.parse(document.getElementById('d').textContent);let key='precio',dir=1,reg='todo',q='';
 const tb=document.querySelector('#t tbody');
-function draw(){const f=D.filter(x=>(reg==='todo'||(reg==='eu')===x.eu)&&(!q||(x.c+' '+x.p+' '+x.cod).toLowerCase().includes(q)));
+function draw(){const f=D.filter(x=>(reg==='todo'||(reg==='ba'?x.ba:(!x.ba&&(reg==='eu')===x.eu)))&&(!q||(x.c+' '+x.p+' '+x.cod).toLowerCase().includes(q)));
 f.sort((a,b)=>{const A=a[key],B=b[key];return (typeof A==='number'?A-B:String(A).localeCompare(String(B),'es'))*dir});
-tb.innerHTML=f.map(x=>`<tr><td>${e(x.c)}</td><td>${e(x.p)}</td><td class="n">${x.precio}</td><td>${e(x.ida)}</td><td>${e(x.vuelta)}</td><td>${e(x.esc)}</td><td>${e(x.aer)}</td><td class="lnk">${x.gf?`<a href="${e(x.gf)}" target="_blank" rel="noopener">Google Flights</a>`:''}${x.sk?`<a href="${e(x.sk)}" target="_blank" rel="noopener">Skyscanner</a>`:''}</td></tr>`).join('')||'<tr><td colspan="8" class="muted">Sin resultados</td></tr>';
+tb.innerHTML=f.map(x=>`<tr${x.ba?' class="ba"':''}><td>${e(x.c)}${x.ba?'<span class="tag-ba">desde Bs. As.</span>':''}</td><td>${e(x.p)}</td><td class="n">${x.precio}</td><td>${e(x.ida)}</td><td>${e(x.vuelta)}</td><td>${e(x.esc)}</td><td>${e(x.aer)}</td><td class="lnk">${x.gf?`<a href="${e(x.gf)}" target="_blank" rel="noopener">Google Flights</a>`:''}${x.sk?`<a href="${e(x.sk)}" target="_blank" rel="noopener">Skyscanner</a>`:''}</td></tr>`).join('')||'<tr><td colspan="8" class="muted">Sin resultados</td></tr>';
 document.getElementById('cnt').textContent=f.length+' destinos';
 document.querySelectorAll('#t th[data-k]').forEach(th=>{th.classList.toggle('s',th.dataset.k===key);th.classList.toggle('d',th.dataset.k===key&&dir<0)})}
 function e(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -156,19 +172,22 @@ draw();
 
 
 def tabla_comparacion(cache, hoy, moneda):
-    precio_hoy = {x["cod"]: x for x in hoy}
+    precio_hoy = {x["k"]: x for x in hoy}
     filas = []
-    for cod, ent in cache.items():
+    for clave, ent in cache.items():
         if not ent.get("promedio"):
             continue
-        x = precio_hoy.get(cod)
+        ba = "-" in clave
+        org, cod = (clave.split("-", 1) if ba else ("MVD", clave))
+        x = precio_hoy.get(clave)
         precio = x["precio"] if x else (ent.get("precio_hoy") or ent.get("precio_explore"))
         if not precio:
             continue
         dif = (precio / ent["promedio"] - 1) * 100
         gf = ent.get("google_flights_url") or (x or {}).get("gf")
-        sk = skyscanner_url(cod, ent.get("ida"), ent.get("vuelta"))
-        filas.append((dif, f'<tr><td>{esc(ent.get("ciudad") or (x or {}).get("c", cod))}</td>'
+        sk = skyscanner_url(cod, ent.get("ida"), ent.get("vuelta"), org)
+        tag = '<span class="tag-ba">desde Bs. As.</span>' if ba else ""
+        filas.append((dif, f'<tr{" class=\'ba\'" if ba else ""}><td>{esc(ent.get("ciudad") or (x or {}).get("c", cod))}{tag}</td>'
                       f'<td class="n">{precio}</td><td class="n">{ent["promedio"]:.0f}</td>'
                       f'<td class="n">{ent["minimo"]}</td><td class="n">{ent["maximo"]}</td>'
                       f'<td class="n {"down" if dif < 0 else "up"}">{dif:+.0f}%</td>'
@@ -195,10 +214,11 @@ def main():
     moneda = cfg.get("moneda", "USD")
     ofertas_doc = cargar_json(os.path.join(args.datos, "ofertas.json"), {})
     ofertas = ofertas_doc.get("ofertas", [])
-    activas = {o["codigo"] for o in ofertas}
+    k = lambda o: o.get("clave", o["codigo"])
+    activas = {k(o) for o in ofertas}
     anteriores = [o for o in cargar_json(os.path.join(args.datos, "ofertas_historial.json"), [])
-                  if not (o["codigo"] in activas and
-                          any(a["detectada"] == o.get("detectada") for a in ofertas if a["codigo"] == o["codigo"]))]
+                  if not (k(o) in activas and
+                          any(a["detectada"] == o.get("detectada") for a in ofertas if k(a) == k(o)))]
     anteriores.sort(key=lambda o: o.get("detectada", ""), reverse=True)
     origen_cod = cfg.get("origen", "MVD")
     cache = cargar_json(os.path.join(args.datos, "referencias_google.json"), {})
@@ -222,6 +242,7 @@ def main():
 <style>{CSS}</style></head>
 <body><div class="wrap">
 <header><h1>✈️ Vuelos baratos desde Montevideo</h1>
+<p>Las salidas desde Buenos Aires aparecen <b style="color:var(--ba)">en naranja</b>, con el costo aproximado de cruzar.</p>
 <p>Actualizado: {esc(hora_montevideo(ofertas_doc.get("actualizado")))}</p></header>
 
 <h2>Ofertas activas</h2>
@@ -229,7 +250,7 @@ def main():
 
 <h2>Precios de hoy</h2>
 <div class="tools"><input id="q" type="search" placeholder="Buscar ciudad o país…">
-<div class="seg"><button class="on" data-r="todo">Todos</button><button data-r="eu">Europa</button><button data-r="otros">Resto</button></div>
+<div class="seg"><button class="on" data-r="todo">Todos</button><button data-r="eu">Europa</button><button data-r="otros">Resto</button><button data-r="ba">Desde Buenos Aires</button></div>
 <span id="cnt" class="muted"></span></div>
 <div class="tbl"><table id="t"><thead><tr>
 <th data-k="c">Ciudad</th><th data-k="p">País</th><th data-k="precio">Precio ({esc(moneda)})</th>

@@ -91,15 +91,24 @@ def guardar_json(ruta, datos):
     os.replace(tmp, ruta)
 
 
+def clave_de(cfg, origen, codigo):
+    """Identificador de la ruta: el código del aeropuerto para salidas desde el
+    origen principal, y "ORIGEN-CODIGO" para otros orígenes (p. ej. Buenos Aires)."""
+    return codigo if origen == cfg["origen"] else f"{origen.split(',')[0]}-{codigo}"
+
+
 def obtener_destinos(cfg, api, sin_api):
-    """Devuelve dict codigo -> destino (el más barato por aeropuerto)."""
+    """Devuelve dict clave -> destino (el más barato por origen y aeropuerto)."""
     mejores = {}
     for b in cfg["busquedas"]:
+        origen = b.get("origen", cfg["origen"])
+        if sin_api and origen != cfg["origen"]:
+            continue
         if sin_api:
             archivo = ARCHIVOS_SIN_API.get(b["nombre"])
             datos = cargar_json(os.path.join(CARPETA, archivo), {}) if archivo else {}
         else:
-            params = {"engine": "google_travel_explore", "departure_id": cfg["origen"],
+            params = {"engine": "google_travel_explore", "departure_id": origen,
                       "currency": cfg["moneda"], "hl": cfg["idioma"]}
             if b.get("arrival_area_id"):
                 params["arrival_area_id"] = b["arrival_area_id"]
@@ -111,9 +120,12 @@ def obtener_destinos(cfg, api, sin_api):
             codigo = (d.get("destination_airport") or {}).get("code")
             if precio is None or not codigo:
                 continue
-            busquedas = mejores.get(codigo, {}).get("busquedas", set()) | {b["nombre"]}
-            if codigo not in mejores or precio < mejores[codigo]["precio"]:
-                mejores[codigo] = {
+            clave = clave_de(cfg, origen, codigo)
+            busquedas = mejores.get(clave, {}).get("busquedas", set()) | {b["nombre"]}
+            if clave not in mejores or precio < mejores[clave]["precio"]:
+                mejores[clave] = {
+                    "clave": clave,
+                    "origen": origen,
                     "codigo": codigo,
                     "ciudad": d.get("name", ""),
                     "pais": d.get("country", ""),
@@ -124,7 +136,7 @@ def obtener_destinos(cfg, api, sin_api):
                     "aerolinea": d.get("airline", ""),
                     "link": d.get("link", ""),
                 }
-            mejores[codigo]["busquedas"] = busquedas
+            mejores[clave]["busquedas"] = busquedas
     return mejores
 
 
@@ -142,7 +154,9 @@ def agregar_historial(ruta, destinos, hoy):
         if nuevo:
             w.writeheader()
         for d in destinos.values():
-            w.writerow({"fecha_consulta": hoy.isoformat(), **{k: d[k] for k in CAMPOS[1:]}})
+            fila = {k: d[k] for k in CAMPOS[1:]}
+            fila["codigo"] = d["clave"]
+            w.writerow({"fecha_consulta": hoy.isoformat(), **fila})
 
 
 def habituales_por_historial(filas, hoy, dias, minimo):
@@ -164,7 +178,7 @@ def habituales_por_historial(filas, hoy, dias, minimo):
 
 
 def referencia_google(cfg, api, d):
-    params = {"engine": "google_flights", "departure_id": cfg["origen"],
+    params = {"engine": "google_flights", "departure_id": d.get("origen", cfg["origen"]),
               "arrival_id": d["codigo"], "outbound_date": d["ida"],
               "return_date": d["vuelta"], "currency": cfg["moneda"],
               "hl": cfg["idioma"], "type": "1"}
@@ -295,7 +309,7 @@ def main():
             for d in sin_ref:
                 if n <= 0:
                     break
-                c = d["codigo"]
+                c = d["clave"]
                 if c in hechos or b["nombre"] not in d["busquedas"]:
                     continue
                 n -= 1
@@ -315,7 +329,9 @@ def main():
 
     # Ofertas
     ruta_ofertas = os.path.join(args.datos, "ofertas.json")
-    previas = {o["codigo"]: o for o in cargar_json(ruta_ofertas, {}).get("ofertas", [])}
+    previas = {o.get("clave", o["codigo"]): o for o in cargar_json(ruta_ofertas, {}).get("ofertas", [])}
+    cruce = destinos.get(cfg.get("aeropuerto_cruce", "AEP"))
+    costo_cruce = cruce["precio"] if cruce else None
     ofertas = []
     for c, d in destinos.items():
         if c not in referencia:
@@ -325,15 +341,20 @@ def main():
             continue
         habitual = ref["habitual"]
         prev = previas.get(c)
+        otro_origen = d["origen"] != cfg["origen"]
         ofertas.append({
-            "codigo": c, "ciudad": d["ciudad"], "pais": d["pais"],
+            "clave": c, "codigo": d["codigo"], "ciudad": d["ciudad"], "pais": d["pais"],
+            "origen": d["origen"].split(",")[0], "desde_buenos_aires": otro_origen,
+            "costo_cruce": costo_cruce if otro_origen else None,
+            "total_desde_mvd": (d["precio"] + costo_cruce) if (otro_origen and costo_cruce) else None,
             "precio": d["precio"], "habitual": round(habitual, 2), "fuente": ref["fuente"],
             "rango_tipico": ref["rango"], "promedio": ref.get("promedio"),
             "descuento_pct": round((1 - d["precio"] / habitual) * 100, 1),
             "ida": d["ida"], "vuelta": d["vuelta"], "escalas": d["escalas"],
             "aerolinea": d["aerolinea"], "link": d["link"],
             "link_google": google_url(c, d["ida"], d["vuelta"], d["link"], cache),
-            "link_skyscanner": skyscanner_url(c, d["ida"], d["vuelta"], cfg["origen"]),
+            "link_skyscanner": skyscanner_url(d["codigo"], d["ida"], d["vuelta"],
+                                              d["origen"].split(",")[0]),
             "detectada": prev["detectada"] if prev else hoy.isoformat(),
             "nueva": prev is None or d["precio"] < prev["precio"],
         })
@@ -342,7 +363,7 @@ def main():
                                 "ofertas": ofertas})
 
     # Registro de ofertas detectadas por primera vez
-    primeras = [o for o in ofertas if o["codigo"] not in previas]
+    primeras = [o for o in ofertas if o["clave"] not in previas]
     if primeras:
         ruta_reg = os.path.join(args.datos, "ofertas_historial.json")
         registro = cargar_json(ruta_reg, [])
@@ -357,10 +378,10 @@ def main():
           f"{sum(1 for v in referencia.values() if v['fuente'].startswith('google'))} por Google)")
     for d, ent in verificadas:
         if ent.get("habitual") is not None:
-            print(f"  Google {d['codigo']} ({d['ciudad']}): rango típico {ent['rango']}, "
+            print(f"  Google {d['clave']} ({d['ciudad']}): rango típico {ent['rango']}, "
                   f"promedio {ent.get('promedio')} -> habitual {ent['habitual']:.0f}, hoy {d['precio']}")
         else:
-            print(f"  Google {d['codigo']} ({d['ciudad']}): sin referencia ({ent.get('error')})")
+            print(f"  Google {d['clave']} ({d['ciudad']}): sin referencia ({ent.get('error')})")
     print(f"Ofertas encontradas: {len(ofertas)} (nuevas: {sum(o['nueva'] for o in ofertas)})")
     for o in ofertas:
         print(f"  {'[NUEVA] ' if o['nueva'] else ''}{o['ciudad']} ({o['codigo']}): "

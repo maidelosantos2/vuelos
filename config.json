@@ -9,6 +9,11 @@
     },
     {
       "nombre": "Cualquier destino"
+    },
+    {
+      "nombre": "Europa desde Buenos Aires",
+      "origen": "EZE,AEP",
+      "arrival_area_id": "/m/02j9z"
     }
   ],
   "descuento_minimo": 0.3,
@@ -16,8 +21,10 @@
   "dias_historial": 60,
   "verificaciones_por_busqueda": {
     "Europa": 2,
-    "Cualquier destino": 1
+    "Cualquier destino": 1,
+    "Europa desde Buenos Aires": 1
   },
   "destinatario": "",
-  "url_pagina": "https://maidelosantos2.github.io/vuelos/"
+  "url_pagina": "https://maidelosantos2.github.io/vuelos/",
+  "aeropuerto_cruce": "AEP"
 }

@@ -79,15 +79,26 @@ def enviar(destino, asunto, texto, cuerpo_html):
 
 
 def armar(titulo, items, url):
-    """items: lista de (linea_principal, detalle, [(nombre, url), ...])."""
+    """items: lista de (linea_principal, detalle, [(nombre, url), ...]) o con un
+    4.º elemento opcional: etiqueta de otro origen (se muestra en naranja)."""
     texto = [titulo, ""]
     filas = []
-    for principal, detalle, links in items:
+    for item in items:
+        principal, detalle, links = item[:3]
+        etiqueta = item[3] if len(item) > 3 else ""
         links = [(n, u) for n, u in links if u]
-        texto += [f"• {principal}", f"  {detalle}"] + [f"  {n}: {u}" for n, u in links] + [""]
+        texto += ([f"• [{etiqueta.upper()}] {principal}"] if etiqueta else [f"• {principal}"]) + \
+            [f"  {detalle}"] + [f"  {n}: {u}" for n, u in links] + [""]
         boton = " · ".join(f'<a href="{html.escape(u)}" style="color:#0b63ce">{n}</a>'
                            for n, u in links)
-        filas.append(f'<tr><td style="padding:10px 0;border-bottom:1px solid #eee">'
+        if etiqueta:
+            estilo = ("padding:10px 12px;border-bottom:1px solid #eee;background:#fff4e6;"
+                      "border-left:4px solid #e8590c")
+            chip = (f'<span style="background:#e8590c;color:#fff;font-size:12px;border-radius:4px;'
+                    f'padding:2px 6px">{html.escape(etiqueta)}</span><br>')
+        else:
+            estilo, chip = "padding:10px 0;border-bottom:1px solid #eee", ""
+        filas.append(f'<tr><td style="{estilo}">{chip}'
                      f'<b>{html.escape(principal)}</b><br>'
                      f'<span style="color:#555">{html.escape(detalle)}</span><br>{boton}</td></tr>')
     pie_txt = f"Ver todas las ofertas: {url}" if url else ""
@@ -144,17 +155,27 @@ def main():
             print("Aviso: no hay ofertas nuevas, no se envía correo.")
             return
         items = []
+        nuevas.sort(key=lambda o: bool(o.get("desde_buenos_aires")))
         for o in nuevas:
             escalas = "directo" if o["escalas"] == 0 else f"{o['escalas']} escala(s)"
+            ba = bool(o.get("desde_buenos_aires"))
+            detalle = f"{o['ida']} → {o['vuelta']} · {escalas} · {o['aerolinea']}"
+            if ba and o.get("total_desde_mvd"):
+                detalle += (f" · + cruce Montevideo–Buenos Aires ≈ {o['costo_cruce']} {moneda}"
+                            f" = ≈ {o['total_desde_mvd']} {moneda} en total")
             items.append((f"{o['ciudad']}, {o['pais']}: {o['precio']} {moneda} "
                           f"(-{o['descuento_pct']}%)",
-                          f"{o['ida']} → {o['vuelta']} · {escalas} · {o['aerolinea']}",
+                          detalle,
                           [("Google Flights", o.get("link_google") or o.get("link")),
                            ("Skyscanner", o.get("link_skyscanner") or
-                            skyscanner_url(o["codigo"], o["ida"], o["vuelta"], cfg.get("origen", "MVD")))]))
+                            skyscanner_url(o["codigo"], o["ida"], o["vuelta"], cfg.get("origen", "MVD")))],
+                          "Sale desde Buenos Aires" if ba else ""))
         n = len(nuevas)
+        n_ba = sum(1 for o in nuevas if o.get("desde_buenos_aires"))
+        origen_txt = ("desde Montevideo" if n_ba == 0 else
+                      "desde Buenos Aires" if n_ba == n else "desde Montevideo y Buenos Aires")
         titulo = (f"✈️ {n} vuelo{'s' if n > 1 else ''} nuevo{'s' if n > 1 else ''} "
-                  f"en oferta desde Montevideo")
+                  f"en oferta {origen_txt}")
         texto, cuerpo = armar(titulo, items, url)
         err = enviar(destino, titulo, texto, cuerpo)
 

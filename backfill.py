@@ -8,7 +8,7 @@ import sys
 from datetime import date
 
 from buscador import (CARPETA, DIAS_CACHE_HISTORIAL, Api, cargar_json, guardar_json,
-                      leer_clave, referencia_google)
+                      leer_clave, referencia_google, clave_de)
 
 
 def main():
@@ -27,34 +27,36 @@ def main():
     cache = cargar_json(ruta_cache, {})
 
     api = Api(leer_clave())
-    resultados = []  # (es_europa, respuesta)
+    resultados = []  # (es_europa, origen, respuesta)
     origen = None if args.todos else cargar_json(args.origen_json, None)
     if origen is not None:
-        resultados.append((True, origen))
+        resultados.append((True, cfg["origen"], origen))
     else:
         # sin europa.json (p. ej. en GitHub) o con --todos: una consulta de
         # exploración por búsqueda, contadas dentro del máximo
         busquedas = cfg["busquedas"] if args.todos else \
             [b for b in cfg["busquedas"] if b.get("arrival_area_id")][:1]
         for b in busquedas:
-            params = {"engine": "google_travel_explore", "departure_id": cfg["origen"],
+            org = b.get("origen", cfg["origen"])
+            params = {"engine": "google_travel_explore", "departure_id": org,
                       "currency": cfg["moneda"], "hl": cfg["idioma"]}
             if b.get("arrival_area_id"):
                 params["arrival_area_id"] = b["arrival_area_id"]
             r = api.buscar(params)
             if r.get("error"):
                 print(f"Aviso: la exploración '{b.get('nombre')}' devolvió error: {r['error']}")
-            resultados.append((bool(b.get("arrival_area_id")), r))
+            resultados.append((bool(b.get("arrival_area_id")), org, r))
 
     destinos = {}
-    for es_europa, r in resultados:
+    for es_europa, org, r in resultados:
         for d in r.get("destinations", []):
             codigo = (d.get("destination_airport") or {}).get("code")
             if d.get("flight_price") is None or not codigo:
                 continue
-            previo = destinos.get(codigo)
+            clave = clave_de(cfg, org, codigo)
+            previo = destinos.get(clave)
             if previo is None or d["flight_price"] < previo["precio"]:
-                destinos[codigo] = {"codigo": codigo, "ciudad": d.get("name", ""),
+                destinos[clave] = {"clave": clave, "origen": org, "codigo": codigo, "ciudad": d.get("name", ""),
                                     "pais": d.get("country", ""), "precio": d["flight_price"],
                                     "ida": d.get("start_date"), "vuelta": d.get("end_date"),
                                     "europa": es_europa or bool(previo and previo["europa"])}
@@ -62,7 +64,7 @@ def main():
                 previo["europa"] = True
     pendientes = []
     for d in sorted(destinos.values(), key=lambda d: (not d["europa"], d["precio"])):
-        ent = cache.get(d["codigo"])
+        ent = cache.get(d["clave"])
         try:
             vigente = bool(ent and ent.get("promedio")) and \
                 (hoy - date.fromisoformat(ent["fecha"])).days < DIAS_CACHE_HISTORIAL
@@ -88,13 +90,13 @@ def main():
             ent.update({"habitual": None, "error": err})
             errores += 1
         # no pisar una referencia buena con un error
-        if res or not (cache.get(d["codigo"]) or {}).get("habitual"):
-            cache[d["codigo"]] = ent
+        if res or not (cache.get(d["clave"]) or {}).get("habitual"):
+            cache[d["clave"]] = ent
         guardar_json(ruta_cache, cache)
         estado = (f"promedio {res['promedio']:.0f} ({res['n_puntos']} días)" if res and res.get("promedio")
                   else f"sin historial ({err or 'solo rango típico'})")
-        print(f"  [{api.llamadas}] {d['codigo']} {d['ciudad']}: hoy {d['precio']}, {estado}", flush=True)
-        if i == 0 and api.llamadas <= 3 and not (res and res.get("price_history")):
+        print(f"  [{api.llamadas}] {d['clave']} {d['ciudad']}: hoy {d['precio']}, {estado}", flush=True)
+        if i == 0 and api.llamadas <= 4 and not (res and res.get("price_history")):
             print("La primera consulta no trajo price_history; me detengo.")
             sys.exit(2)
     print(f"Consultas usadas: {api.llamadas} (errores: {errores})")
