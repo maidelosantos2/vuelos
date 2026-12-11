@@ -1,0 +1,23 @@
+{
+  "origen": "MVD",
+  "moneda": "USD",
+  "idioma": "es",
+  "busquedas": [
+    {
+      "nombre": "Europa",
+      "arrival_area_id": "/m/02j9z"
+    },
+    {
+      "nombre": "Cualquier destino"
+    }
+  ],
+  "descuento_minimo": 0.3,
+  "minimo_observaciones": 5,
+  "dias_historial": 60,
+  "verificaciones_por_busqueda": {
+    "Europa": 2,
+    "Cualquier destino": 1
+  },
+  "destinatario": "",
+  "url_pagina": "https://maidelosantos2.github.io/vuelos/"
+}
