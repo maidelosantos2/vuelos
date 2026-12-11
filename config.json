@@ -13,7 +13,8 @@
     {
       "nombre": "Europa desde Buenos Aires",
       "origen": "EZE,AEP",
-      "arrival_area_id": "/m/02j9z"
+      "arrival_area_id": "/m/02j9z",
+      "cada_dias": 3
     }
   ],
   "descuento_minimo": 0.3,

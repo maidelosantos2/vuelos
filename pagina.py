@@ -5,7 +5,7 @@ import csv
 import html
 import json
 import os
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 
 from aviso import EUROPA
 from buscador import CARPETA, cargar_json, google_url, skyscanner_url
@@ -97,9 +97,20 @@ def precios_hoy(ruta_hist, cache, origen):
     if not filas:
         return []
     ultima = max(r["fecha_consulta"] for r in filas)
+    try:
+        desde = (date.fromisoformat(ultima) - timedelta(days=4)).isoformat()
+    except ValueError:
+        desde = ultima
+    # última fecha con datos de cada ruta (Buenos Aires se revisa cada pocos días)
+    ultima_ruta = {}
+    for r in filas:
+        if r["fecha_consulta"] >= desde:
+            ultima_ruta[r["codigo"]] = max(ultima_ruta.get(r["codigo"], ""), r["fecha_consulta"])
     out = []
     for r in filas:
-        if r["fecha_consulta"] != ultima:
+        if r["fecha_consulta"] < desde or r["fecha_consulta"] != ultima_ruta.get(r["codigo"]):
+            continue
+        if "-" not in r["codigo"] and r["fecha_consulta"] != ultima:
             continue
         try:
             precio = float(r["precio"])

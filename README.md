@@ -68,3 +68,7 @@ Para cada destino europeo de `europa.json` consulta Google Flights (1 consulta p
 Mientras un destino no tenga 5 días de historial propio, si tiene ese promedio se usa como precio habitual: es oferta si está al menos un 30 % (`descuento_minimo`) por debajo del promedio. Si solo hay rango típico de Google, vale la regla del rango. Con 5 días de historial propio, manda el historial propio.
 
 La página muestra una tabla "Precio de hoy vs. promedio" y cada destino tiene enlaces a Google Flights y Skyscanner (también en los correos).
+
+## Salidas desde Buenos Aires
+
+La búsqueda "Europa desde Buenos Aires" (`origen: "EZE,AEP"`) se hace cada 3 días (`cada_dias` en `config.json`). Esas rutas se guardan como `EZE-CODIGO`, aparecen en naranja en la página y el mail, y muestran el total estimado sumando el vuelo Montevideo–Aeroparque del día (`aeropuerto_cruce`). Los días que no se revisa, sus ofertas anteriores se mantienen sin volver a avisar.

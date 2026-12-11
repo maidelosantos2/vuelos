@@ -97,11 +97,34 @@ def clave_de(cfg, origen, codigo):
     return codigo if origen == cfg["origen"] else f"{origen.split(',')[0]}-{codigo}"
 
 
-def obtener_destinos(cfg, api, sin_api):
+def prefijo_origen(cfg, origen):
+    return "" if origen == cfg["origen"] else origen.split(",")[0] + "-"
+
+
+def toca_hoy(cfg, b, historial, hoy):
+    """Las búsquedas con "cada_dias" (p. ej. Buenos Aires) solo se hacen si pasaron
+    al menos esos días desde la última vez que hay datos de ese origen."""
+    cada = int(b.get("cada_dias", 1) or 1)
+    if cada <= 1:
+        return True
+    pref = prefijo_origen(cfg, b.get("origen", cfg["origen"]))
+    fechas = [f["fecha_consulta"] for f in historial if f.get("codigo", "").startswith(pref)] if pref else []
+    if not fechas:
+        return True
+    try:
+        return (hoy - date.fromisoformat(max(fechas))).days >= cada
+    except ValueError:
+        return True
+
+
+def obtener_destinos(cfg, api, sin_api, omitir=()):
     """Devuelve dict clave -> destino (el más barato por origen y aeropuerto)."""
     mejores = {}
     for b in cfg["busquedas"]:
         origen = b.get("origen", cfg["origen"])
+        if b["nombre"] in omitir:
+            print(f"  '{b['nombre']}': no toca hoy (cada {b.get('cada_dias')} días)")
+            continue
         if sin_api and origen != cfg["origen"]:
             continue
         if sin_api:
@@ -261,9 +284,12 @@ def main():
     hoy = date.today()
     api = None if args.sin_api else Api(leer_clave())
 
-    destinos = obtener_destinos(cfg, api, args.sin_api)
     ruta_hist = os.path.join(args.datos, "historial.csv")
     historial = leer_historial(ruta_hist)
+    omitidas = [b for b in cfg["busquedas"] if not toca_hoy(cfg, b, historial, hoy)]
+    destinos = obtener_destinos(cfg, api, args.sin_api, {b["nombre"] for b in omitidas})
+    # prefijos de origen que hoy no se revisaron: sus ofertas previas se mantienen
+    prefijos_omitidos = {prefijo_origen(cfg, b.get("origen", cfg["origen"])) for b in omitidas} - {""}
     agregar_historial(ruta_hist, destinos, hoy)
 
     habituales = habituales_por_historial(historial, hoy, cfg["dias_historial"],
@@ -358,6 +384,9 @@ def main():
             "detectada": prev["detectada"] if prev else hoy.isoformat(),
             "nueva": prev is None or d["precio"] < prev["precio"],
         })
+    for c, o in previas.items():
+        if any(c.startswith(p) for p in prefijos_omitidos) and c not in destinos:
+            ofertas.append({**o, "nueva": False})
     ofertas.sort(key=lambda o: o["descuento_pct"], reverse=True)
     guardar_json(ruta_ofertas, {"actualizado": datetime.now().isoformat(timespec="seconds"),
                                 "ofertas": ofertas})
