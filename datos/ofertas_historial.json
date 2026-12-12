@@ -79,5 +79,32 @@
     "link_google": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI2LTEyLTI1agcIARIDTVZEcgcIARIDQ1BIGh4SCjIwMjctMDEtMDFqBwgBEgNDUEhyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ",
     "link_skyscanner": "https://www.skyscanner.com.uy/transporte/vuelos/mvd/cph/261225/270101/?adultsv2=1&cabinclass=economy&rtn=1",
     "detectada": "2026-12-11"
+  },
+  {
+    "clave": "OPO",
+    "codigo": "OPO",
+    "ciudad": "Oporto",
+    "pais": "Portugal",
+    "origen": "MVD",
+    "desde_buenos_aires": false,
+    "costo_cruce": null,
+    "total_desde_mvd": null,
+    "precio": 1182,
+    "habitual": 1475.0,
+    "fuente": "google",
+    "rango_tipico": [
+      1200,
+      1750
+    ],
+    "promedio": null,
+    "descuento_pct": 19.9,
+    "ida": "2026-12-25",
+    "vuelta": "2026-12-31",
+    "escalas": 2,
+    "aerolinea": "Gol, KLM y LATAM",
+    "link": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI2LTEyLTI1agcIARIDTVZEGhUSCjIwMjYtMTItMzFyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBwbW43",
+    "link_google": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI2LTEyLTI1agcIARIDTVZEGhUSCjIwMjYtMTItMzFyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBwbW43",
+    "link_skyscanner": "https://www.skyscanner.com.uy/transporte/vuelos/mvd/opo/261225/261231/?adultsv2=1&cabinclass=economy&rtn=1",
+    "detectada": "2026-12-12"
   }
 ]
