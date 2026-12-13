@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-12T12:58:51",
+  "actualizado": "2026-12-13T13:00:22",
   "ofertas": [
     {
       "clave": "OPO",
@@ -27,7 +27,7 @@
       "link_google": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI2LTEyLTI1agcIARIDTVZEGhUSCjIwMjYtMTItMzFyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzBwbW43",
       "link_skyscanner": "https://www.skyscanner.com.uy/transporte/vuelos/mvd/opo/261225/261231/?adultsv2=1&cabinclass=economy&rtn=1",
       "detectada": "2026-12-12",
-      "nueva": true
+      "nueva": false
     }
   ]
 }

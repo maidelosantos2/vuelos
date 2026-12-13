@@ -7792,5 +7792,18 @@
     "n_puntos": 47,
     "desde": "2026-10-27",
     "hasta": "2026-12-12"
+  },
+  "DXB": {
+    "fecha": "2026-12-13",
+    "fecha_consulta": "2026-12-13",
+    "ida": "2027-02-01",
+    "vuelta": "2027-02-08",
+    "rango": [
+      1400,
+      2100
+    ],
+    "habitual": 1750.0,
+    "precio_hoy": 1578,
+    "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAyLTAxagcIARIDTVZEcgcIARIDRFhCGh4SCjIwMjctMDItMDhqBwgBEgNEWEJyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ"
   }
 }
