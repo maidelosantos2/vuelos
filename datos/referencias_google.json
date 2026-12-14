@@ -7805,5 +7805,296 @@
     "habitual": 1750.0,
     "precio_hoy": 1578,
     "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAyLTAxagcIARIDTVZEcgcIARIDRFhCGh4SCjIwMjctMDItMDhqBwgBEgNEWEJyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ"
+  },
+  "SVQ": {
+    "fecha": "2026-12-14",
+    "fecha_consulta": "2026-12-14",
+    "ida": "2026-12-17",
+    "vuelta": "2026-12-23",
+    "habitual": null,
+    "error": "sin price_insights"
+  },
+  "NCE": {
+    "fecha": "2026-12-14",
+    "fecha_consulta": "2026-12-14",
+    "ida": "2027-04-17",
+    "vuelta": "2027-04-23",
+    "habitual": null,
+    "error": "sin price_insights"
+  },
+  "SIN": {
+    "fecha": "2026-12-14",
+    "fecha_consulta": "2026-12-14",
+    "ida": "2027-01-18",
+    "vuelta": "2027-01-25",
+    "rango": [
+      1950,
+      3800
+    ],
+    "habitual": 2875.0,
+    "precio_hoy": 2517,
+    "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAxLTE4agcIARIDTVZEcgcIARIDU0lOGh4SCjIwMjctMDEtMjVqBwgBEgNTSU5yBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ"
+  },
+  "EZE-VLC": {
+    "fecha": "2026-12-14",
+    "fecha_consulta": "2026-12-14",
+    "ida": "2027-03-29",
+    "vuelta": "2027-04-07",
+    "rango": [
+      1000,
+      1450
+    ],
+    "habitual": 1149.77,
+    "precio_hoy": 922,
+    "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhonEgoyMDI3LTAzLTI5agcIARIDRVpFagcIARIDQUVQcgcIARIDVkxDGicSCjIwMjctMDQtMDdqBwgBEgNWTENyBwgBEgNFWkVyBwgBEgNBRVBAAUgBcAGYAQE&tfu=EgIIAQ",
+    "fuente": "google_historial",
+    "price_history": [
+      [
+        1792119600,
+        1147
+      ],
+      [
+        1792206000,
+        1150
+      ],
+      [
+        1792292400,
+        1116
+      ],
+      [
+        1792378800,
+        1112
+      ],
+      [
+        1792465200,
+        1150
+      ],
+      [
+        1792551600,
+        1150
+      ],
+      [
+        1792638000,
+        1150
+      ],
+      [
+        1792724400,
+        1147
+      ],
+      [
+        1792810800,
+        1150
+      ],
+      [
+        1792897200,
+        1148
+      ],
+      [
+        1792983600,
+        1150
+      ],
+      [
+        1793070000,
+        1148
+      ],
+      [
+        1793156400,
+        1148
+      ],
+      [
+        1793242800,
+        1149
+      ],
+      [
+        1793329200,
+        1174
+      ],
+      [
+        1793415600,
+        1181
+      ],
+      [
+        1793502000,
+        1182
+      ],
+      [
+        1793588400,
+        1179
+      ],
+      [
+        1793674800,
+        1182
+      ],
+      [
+        1793761200,
+        1033
+      ],
+      [
+        1793847600,
+        1181
+      ],
+      [
+        1793934000,
+        1183
+      ],
+      [
+        1794020400,
+        1183
+      ],
+      [
+        1794106800,
+        1183
+      ],
+      [
+        1794193200,
+        1183
+      ],
+      [
+        1794279600,
+        1183
+      ],
+      [
+        1794366000,
+        1182
+      ],
+      [
+        1794452400,
+        1182
+      ],
+      [
+        1794538800,
+        1172
+      ],
+      [
+        1794625200,
+        1173
+      ],
+      [
+        1794711600,
+        1172
+      ],
+      [
+        1794798000,
+        1171
+      ],
+      [
+        1794884400,
+        1173
+      ],
+      [
+        1794970800,
+        1172
+      ],
+      [
+        1795057200,
+        1125
+      ],
+      [
+        1795143600,
+        1125
+      ],
+      [
+        1795230000,
+        1125
+      ],
+      [
+        1795316400,
+        1125
+      ],
+      [
+        1795402800,
+        1181
+      ],
+      [
+        1795489200,
+        1181
+      ],
+      [
+        1795575600,
+        1180
+      ],
+      [
+        1795662000,
+        1170
+      ],
+      [
+        1795748400,
+        1168
+      ],
+      [
+        1795834800,
+        1172
+      ],
+      [
+        1795921200,
+        1172
+      ],
+      [
+        1796007600,
+        1172
+      ],
+      [
+        1796094000,
+        1172
+      ],
+      [
+        1796180400,
+        1171
+      ],
+      [
+        1796266800,
+        1169
+      ],
+      [
+        1796353200,
+        1171
+      ],
+      [
+        1796439600,
+        1171
+      ],
+      [
+        1796526000,
+        1171
+      ],
+      [
+        1796612400,
+        1170
+      ],
+      [
+        1796698800,
+        1171
+      ],
+      [
+        1796785200,
+        1171
+      ],
+      [
+        1796871600,
+        1171
+      ],
+      [
+        1796958000,
+        1007
+      ],
+      [
+        1797044400,
+        1007
+      ],
+      [
+        1797130800,
+        1007
+      ],
+      [
+        1797217200,
+        922
+      ]
+    ],
+    "promedio": 1149.77,
+    "minimo": 922,
+    "maximo": 1183,
+    "n_puntos": 60,
+    "desde": "2026-10-16",
+    "hasta": "2026-12-14"
   }
 }
