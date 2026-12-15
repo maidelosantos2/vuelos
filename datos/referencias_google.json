@@ -8096,5 +8096,13 @@
     "n_puntos": 60,
     "desde": "2026-10-16",
     "hasta": "2026-12-14"
+  },
+  "VCE": {
+    "fecha": "2026-12-15",
+    "fecha_consulta": "2026-12-15",
+    "ida": "2027-04-10",
+    "vuelta": "2027-04-16",
+    "habitual": null,
+    "error": "sin price_insights"
   }
 }
