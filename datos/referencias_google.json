@@ -8104,5 +8104,13 @@
     "vuelta": "2027-04-16",
     "habitual": null,
     "error": "sin price_insights"
+  },
+  "EDI": {
+    "fecha": "2026-12-16",
+    "fecha_consulta": "2026-12-16",
+    "ida": "2026-12-17",
+    "vuelta": "2026-12-23",
+    "habitual": null,
+    "error": "sin price_insights"
   }
 }
