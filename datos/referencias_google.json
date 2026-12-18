@@ -8338,5 +8338,21 @@
     "n_puntos": 51,
     "desde": "2026-10-28",
     "hasta": "2026-12-17"
+  },
+  "BUD": {
+    "fecha": "2026-12-18",
+    "fecha_consulta": "2026-12-18",
+    "ida": "2026-12-24",
+    "vuelta": "2026-12-30",
+    "habitual": null,
+    "error": "sin price_insights"
+  },
+  "EZE-BCN": {
+    "fecha": "2026-12-18",
+    "fecha_consulta": "2026-12-18",
+    "ida": "2027-05-27",
+    "vuelta": "2027-06-04",
+    "habitual": null,
+    "error": "sin price_insights"
   }
 }
