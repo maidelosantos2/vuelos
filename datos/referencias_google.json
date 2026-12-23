@@ -9172,5 +9172,13 @@
     "n_puntos": 62,
     "desde": "2026-10-21",
     "hasta": "2026-12-21"
+  },
+  "SAN": {
+    "fecha": "2026-12-23",
+    "fecha_consulta": "2026-12-23",
+    "ida": "2026-12-24",
+    "vuelta": "2026-12-30",
+    "habitual": null,
+    "error": "sin price_insights"
   }
 }
