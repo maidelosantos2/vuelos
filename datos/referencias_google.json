@@ -9180,5 +9180,13 @@
     "vuelta": "2026-12-30",
     "habitual": null,
     "error": "sin price_insights"
+  },
+  "EZE-MXP": {
+    "fecha": "2026-12-24",
+    "fecha_consulta": "2026-12-24",
+    "ida": "2027-05-16",
+    "vuelta": "2027-05-23",
+    "habitual": null,
+    "error": "sin price_insights"
   }
 }
