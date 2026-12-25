@@ -1,4 +1,30 @@
 {
-  "actualizado": "2026-12-24T12:44:10",
-  "ofertas": []
+  "actualizado": "2026-12-25T12:37:40",
+  "ofertas": [
+    {
+      "clave": "DUB",
+      "codigo": "DUB",
+      "ciudad": "Dublín",
+      "pais": "Irlanda",
+      "origen": "MVD",
+      "desde_buenos_aires": false,
+      "costo_cruce": null,
+      "total_desde_mvd": null,
+      "precio": 1545,
+      "habitual": 2316.0,
+      "fuente": "historial",
+      "rango_tipico": null,
+      "promedio": null,
+      "descuento_pct": 33.3,
+      "ida": "2026-12-31",
+      "vuelta": "2027-01-06",
+      "escalas": 2,
+      "aerolinea": "Air France, Aerolíneas Argentinas, KLM y LATAM",
+      "link": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI2LTEyLTMxagcIARIDTVZEGhUSCjIwMjctMDEtMDZyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzAyY2Z0",
+      "link_google": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI2LTEyLTMxagcIARIDTVZEGhUSCjIwMjctMDEtMDZyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBDioMCAMSCC9tLzAyY2Z0",
+      "link_skyscanner": "https://www.skyscanner.com.uy/transporte/vuelos/mvd/dub/261231/270106/?adultsv2=1&cabinclass=economy&rtn=1",
+      "detectada": "2026-12-25",
+      "nueva": true
+    }
+  ]
 }
