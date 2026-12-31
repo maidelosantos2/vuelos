@@ -7328,17 +7328,17 @@
     ]
   },
   "MUC": {
-    "fecha": "2026-12-11",
-    "fecha_consulta": "2026-12-11",
-    "ida": "2027-05-03",
-    "vuelta": "2027-05-12",
+    "fecha": "2026-12-31",
+    "fecha_consulta": "2026-12-31",
+    "ida": "2027-03-06",
+    "vuelta": "2027-03-12",
     "rango": [
       1650,
-      2200
+      2300
     ],
-    "habitual": 1925.0,
-    "precio_hoy": 1237,
-    "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTA1LTAzagcIARIDTVZEcgcIARIDTVVDGh4SCjIwMjctMDUtMTJqBwgBEgNNVUNyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ"
+    "habitual": 1975.0,
+    "precio_hoy": 1224,
+    "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDTVZEcgcIARIDTVVDGh4SCjIwMjctMDMtMTJqBwgBEgNNVUNyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ"
   },
   "MLA": {
     "fecha": "2026-12-11",
@@ -7815,12 +7815,82 @@
     "error": "sin price_insights"
   },
   "NCE": {
-    "fecha": "2026-12-14",
-    "fecha_consulta": "2026-12-14",
-    "ida": "2027-04-17",
-    "vuelta": "2027-04-23",
-    "habitual": null,
-    "error": "sin price_insights"
+    "fecha": "2026-12-31",
+    "fecha_consulta": "2026-12-31",
+    "ida": "2027-04-16",
+    "vuelta": "2027-04-24",
+    "rango": [
+      1900,
+      3050
+    ],
+    "habitual": 1714.14,
+    "precio_hoy": 1396,
+    "google_flights_url": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTA0LTE2agcIARIDTVZEcgcIARIDTkNFGh4SCjIwMjctMDQtMjRqBwgBEgNOQ0VyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ",
+    "fuente": "google_historial",
+    "price_history": [
+      [
+        1797562800,
+        1760
+      ],
+      [
+        1797649200,
+        1778
+      ],
+      [
+        1797735600,
+        1844
+      ],
+      [
+        1797822000,
+        1707
+      ],
+      [
+        1797908400,
+        1751
+      ],
+      [
+        1797994800,
+        1730
+      ],
+      [
+        1798081200,
+        1725
+      ],
+      [
+        1798167600,
+        1726
+      ],
+      [
+        1798254000,
+        1724
+      ],
+      [
+        1798340400,
+        1754
+      ],
+      [
+        1798426800,
+        1724
+      ],
+      [
+        1798513200,
+        1676
+      ],
+      [
+        1798599600,
+        1703
+      ],
+      [
+        1798686000,
+        1396
+      ]
+    ],
+    "promedio": 1714.14,
+    "minimo": 1396,
+    "maximo": 1844,
+    "n_puntos": 14,
+    "desde": "2026-12-18",
+    "hasta": "2026-12-31"
   },
   "SIN": {
     "fecha": "2026-12-14",
@@ -9174,10 +9244,10 @@
     "hasta": "2026-12-21"
   },
   "SAN": {
-    "fecha": "2026-12-23",
-    "fecha_consulta": "2026-12-23",
-    "ida": "2026-12-24",
-    "vuelta": "2026-12-30",
+    "fecha": "2026-12-31",
+    "fecha_consulta": "2026-12-31",
+    "ida": "2027-01-07",
+    "vuelta": "2027-01-13",
     "habitual": null,
     "error": "sin price_insights"
   },
