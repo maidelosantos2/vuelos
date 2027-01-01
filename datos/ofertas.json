@@ -1,33 +1,4 @@
 {
-  "actualizado": "2026-12-31T12:44:02",
-  "ofertas": [
-    {
-      "clave": "MUC",
-      "codigo": "MUC",
-      "ciudad": "Múnich",
-      "pais": "Alemania",
-      "origen": "MVD",
-      "desde_buenos_aires": false,
-      "costo_cruce": null,
-      "total_desde_mvd": null,
-      "precio": 1246,
-      "habitual": 1975.0,
-      "fuente": "google",
-      "rango_tipico": [
-        1650,
-        2300
-      ],
-      "promedio": null,
-      "descuento_pct": 36.9,
-      "ida": "2027-03-06",
-      "vuelta": "2027-03-12",
-      "escalas": 1,
-      "aerolinea": "Air Europa",
-      "link": "https://www.google.com/travel/explore?hl=es&gl=us&curr=USD&tfs=CBwQAxoVEgoyMDI3LTAzLTA2agcIARIDTVZEGhUSCjIwMjctMDMtMTJyBwgBEgNNVkRAAUgBcAGCAQsI____________AZgBAbIBECoOCAMSCi9tLzAyaDZfNnA",
-      "link_google": "https://www.google.com/travel/flights?hl=es&gl=us&curr=USD&tfs=CBwQAhoeEgoyMDI3LTAzLTA2agcIARIDTVZEcgcIARIDTVVDGh4SCjIwMjctMDMtMTJqBwgBEgNNVUNyBwgBEgNNVkRAAUgBcAGYAQE&tfu=EgIIAQ",
-      "link_skyscanner": "https://www.skyscanner.com.uy/transporte/vuelos/mvd/muc/270306/270312/?adultsv2=1&cabinclass=economy&rtn=1",
-      "detectada": "2026-12-31",
-      "nueva": true
-    }
-  ]
+  "actualizado": "2027-01-01T12:42:12",
+  "ofertas": []
 }
